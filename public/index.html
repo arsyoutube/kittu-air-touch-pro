@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#090d16">
+    <title>Kittu Air Touch Pro - Live Remote Desktop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo-icon">⚡</div>
+                <div class="brand-info">
+                    <div class="brand-title-row">
+                        <h1>Kittu Air Touch Pro</h1>
+                        <span id="fps-counter" class="fps-badge">0 FPS</span>
+                    </div>
+                    <span id="connection-status" class="status-badge connecting">Connecting...</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="header-kb-btn" class="action-btn accent-btn" title="Open Phone Keyboard">⌨️ Type</button>
+                <button id="quick-actions-toggle" class="action-btn icon-btn" title="Quick Windows Keys">⚡</button>
+                <button id="fullscreen-btn" class="action-btn icon-btn" title="Toggle Fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <!-- Hidden Native Keyboard Input -->
+        <input type="text" id="native-kb-input" class="hidden-native-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="Type here...">
+
+        <!-- Quick Windows Hotkeys Bar (Collapsible Drawer) -->
+        <div id="quick-actions-drawer" class="quick-drawer hidden">
+            <div class="quick-keys-scroll">
+                <button class="quick-chip" data-key="WIN">⊞ Win</button>
+                <button class="quick-chip" data-combo="alt tab">⇥ Alt+Tab</button>
+                <button class="quick-chip" data-combo="ctrl shift esc">⚡ TaskMgr</button>
+                <button class="quick-chip" data-combo="win d">🗔 Desktop</button>
+                <button class="quick-chip" data-combo="win e">📁 Explorer</button>
+                <button class="quick-chip" data-combo="ctrl c">📋 Copy</button>
+                <button class="quick-chip" data-combo="ctrl v">📥 Paste</button>
+                <button class="quick-chip" data-combo="ctrl z">↩ Undo</button>
+                <button class="quick-chip" data-key="ESC">Esc</button>
+                <button class="quick-chip" data-key="ENTER">⏎ Enter</button>
+                <button class="quick-chip" data-key="BACKSPACE">⌫ Back</button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs" role="tablist">
+            <button class="nav-tab active" data-tab="live-screen-panel" role="tab">
+                <span class="tab-icon">🖥️</span>
+                <span class="tab-label">Live Screen</span>
+            </button>
+            <button class="nav-tab" data-tab="touchpad-panel" role="tab">
+                <span class="tab-icon">🖱️</span>
+                <span class="tab-label">Touchpad</span>
+            </button>
+            <button class="nav-tab" data-tab="keyboard-panel" role="tab">
+                <span class="tab-icon">⌨️</span>
+                <span class="tab-label">PC Deck</span>
+            </button>
+            <button class="nav-tab" data-tab="settings-panel" role="tab">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">Settings</span>
+            </button>
+        </nav>
+
+        <!-- Main Panels Container -->
+        <main class="panels-container">
+            
+            <!-- 1. LIVE SCREEN PANEL (REMOTE DESKTOP) -->
+            <section id="live-screen-panel" class="panel active">
+                <div class="screen-viewport-container" id="screen-viewport">
+                    <div id="screen-canvas-wrapper" class="canvas-wrapper">
+                        <canvas id="screen-canvas"></canvas>
+                        <div id="longpress-indicator" class="longpress-ring"></div>
+                        <div id="touch-laser" class="touch-laser-dot"></div>
+                    </div>
+
+                    <!-- Screen Overlay Floating Bar -->
+                    <div class="screen-floating-controls">
+                        <button id="btn-quick-quality" class="floating-pill" title="Toggle HD Quality">💎 HD</button>
+                        <button id="btn-zoom-reset" class="floating-pill" title="Reset Zoom">🔍 1.0x</button>
+                        <button id="btn-screen-left-click" class="floating-pill" title="Left Click">Left</button>
+                        <button id="btn-screen-right-click" class="floating-pill" title="Right Click">Right</button>
+                        <button id="btn-screen-double-click" class="floating-pill" title="Double Click">2x Tap</button>
+                        <button id="btn-screen-kb" class="floating-pill accent" title="Keyboard">⌨️</button>
+                    </div>
+
+                    <!-- Quality Warning / Loading banner if stream waiting -->
+                    <div id="stream-loader" class="stream-loader-overlay">
+                        <div class="loader-spinner"></div>
+                        <p>Waiting for Laptop Screen Feed...</p>
+                        <span class="loader-sub">Ensure laptop is ON and server is running</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TOUCHPAD PANEL -->
+            <section id="touchpad-panel" class="panel">
+                <div class="touchpad-wrapper">
+                    <div id="touchpad" class="touchpad-area">
+                        <div class="touchpad-watermark">
+                            <span class="watermark-icon">👆</span>
+                            <h3>Precision Trackpad</h3>
+                            <p>Swipe to Move • 1 Tap = Left Click • 2 Fingers = Right Click</p>
+                        </div>
+                        <div id="touch-ripple" class="touch-pointer"></div>
+                    </div>
+                    <div id="scroll-slider" class="scroll-strip">
+                        <div class="scroll-track">
+                            <div>▲</div>
+                            <div class="scroll-label">SCROLL</div>
+                            <div>▼</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Mouse Buttons -->
+                <div class="mouse-buttons-bar">
+                    <button id="btn-left-click" class="mouse-btn left-click">LEFT CLICK</button>
+                    <button id="btn-middle-click" class="mouse-btn middle-click">🔘</button>
+                    <button id="btn-right-click" class="mouse-btn right-click">RIGHT CLICK</button>
+                </div>
+            </section>
+
+            <!-- 3. PC DECK & KEYBOARD PANEL -->
+            <section id="keyboard-panel" class="panel">
+                <div class="panel-scroll-content">
+                    <div class="native-kb-banner-card">
+                        <button id="btn-open-native-keyboard" class="big-kb-launch-btn">
+                            <span class="kb-big-icon">⌨️</span>
+                            <div class="kb-launch-info">
+                                <strong>Tap to Open Mobile Keyboard</strong>
+                                <span>Type directly from your phone's Gboard / Keyboard</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Quick Text Sender -->
+                    <div class="card-box">
+                        <label class="card-title">Send Text or URL to Laptop</label>
+                        <div class="input-row">
+                            <input type="text" id="text-input" placeholder="Type text / link to send...">
+                            <button id="btn-send-text" class="primary-btn">Send ⏎</button>
+                        </div>
+                    </div>
+
+                    <!-- Windows Shortcuts Grid -->
+                    <div class="card-box">
+                        <div class="card-title">Windows Essentials</div>
+                        <div class="grid-buttons">
+                            <button class="key-chip" data-combo="ctrl c">Ctrl + C (Copy)</button>
+                            <button class="key-chip" data-combo="ctrl v">Ctrl + V (Paste)</button>
+                            <button class="key-chip" data-combo="ctrl z">Ctrl + Z (Undo)</button>
+                            <button class="key-chip" data-combo="ctrl a">Ctrl + A (All)</button>
+                            <button class="key-chip" data-combo="alt tab">Alt + Tab</button>
+                            <button class="key-chip" data-combo="alt f4">Alt + F4</button>
+                            <button class="key-chip" data-combo="win d">Win + D (Desktop)</button>
+                            <button class="key-chip" data-combo="win e">Win + E (Files)</button>
+                            <button class="key-chip" data-combo="ctrl shift esc">Task Manager</button>
+                        </div>
+                    </div>
+
+                    <!-- Arrow D-Pad Navigation -->
+                    <div class="card-box">
+                        <div class="card-title">Directional D-Pad</div>
+                        <div class="dpad-grid">
+                            <div></div>
+                            <button class="dpad-btn" data-key="UP">▲</button>
+                            <div></div>
+                            <button class="dpad-btn" data-key="LEFT">◀</button>
+                            <button class="dpad-btn enter-center" data-key="ENTER">OK</button>
+                            <button class="dpad-btn" data-key="RIGHT">▶</button>
+                            <div></div>
+                            <button class="dpad-btn" data-key="DOWN">▼</button>
+                            <div></div>
+                        </div>
+                    </div>
+
+                    <!-- Volume & Media -->
+                    <div class="card-box">
+                        <div class="card-title">Volume & Media</div>
+                        <div class="volume-buttons-row">
+                            <button class="volume-btn" data-key="VOLDOWN">
+                                <span class="vol-icon">🔉</span>
+                                <span class="vol-label">Vol Down</span>
+                            </button>
+                            <button class="volume-btn mute" data-key="MUTE">
+                                <span class="vol-icon">🔇</span>
+                                <span class="vol-label">Mute</span>
+                            </button>
+                            <button class="volume-btn" data-key="VOLUP">
+                                <span class="vol-icon">🔊</span>
+                                <span class="vol-label">Vol Up</span>
+                            </button>
+                            <button class="volume-btn" data-key="SPACE">
+                                <span class="vol-icon">⏯️</span>
+                                <span class="vol-label">Play/Pause</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SETTINGS PANEL -->
+            <section id="settings-panel" class="panel">
+                <div class="panel-scroll-content">
+                    <div class="card-box">
+                        <div class="card-title">Stream Performance & Quality</div>
+                        <div class="setting-item">
+                            <div class="setting-label-row">
+                                <span>Quality Preset</span>
+                                <span id="quality-mode-label" class="setting-badge">Crystal HD (85%)</span>
+                            </div>
+                            <div class="preset-buttons">
+                                <button class="preset-btn" data-quality="60" data-scale="75" data-fps="20">⚡ 4G Data Saver</button>
+                                <button class="preset-btn active" data-quality="85" data-scale="100" data-fps="25">✨ Crystal HD</button>
+                                <button class="preset-btn" data-quality="95" data-scale="100" data-fps="30">💎 100% Ultra Sharp</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label-row">
+                                <span>Target FPS</span>
+                                <span id="fps-label" class="setting-badge">25 FPS</span>
+                            </div>
+                            <input type="range" id="fps-slider" min="10" max="40" step="5" value="25" class="range-slider">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label-row">
+                                <span>JPEG Quality</span>
+                                <span id="quality-label" class="setting-badge">85%</span>
+                            </div>
+                            <input type="range" id="quality-slider" min="30" max="98" step="5" value="85" class="range-slider">
+                        </div>
+                    </div>
+
+                    <div class="card-box">
+                        <div class="card-title">Touchpad & Controls</div>
+                        <div class="setting-item">
+                            <div class="setting-label-row">
+                                <span>Touchpad Sensitivity</span>
+                                <span id="sens-label" class="setting-badge">2.5x</span>
+                            </div>
+                            <input type="range" id="sens-slider" min="1" max="5" step="0.5" value="2.5" class="range-slider">
+                        </div>
+                        <div class="setting-item toggle-item">
+                            <span>Haptic Vibration Feedback</span>
+                            <input type="checkbox" id="haptic-toggle" checked class="custom-toggle">
+                        </div>
+                    </div>
+
+                    <div class="card-box">
+                        <div class="card-title">Connection & Security</div>
+                        <div class="info-row">
+                            <span class="info-label">Laptop Resolution:</span>
+                            <span id="screen-res-info" class="info-val">Detecting...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Session Security:</span>
+                            <span class="info-val text-green">PIN Protected</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Network Mode:</span>
+                            <span class="info-val">Cloudflare Global Tunnel</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Security PIN Verification Modal -->
+    <div id="pin-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-icon">🔐</div>
+            <h2>Enter Session PIN</h2>
+            <p>Check the terminal on your laptop for the 4-digit PIN.</p>
+            <div class="pin-inputs">
+                <input type="tel" id="pin-input" maxlength="4" placeholder="••••" autofocus pattern="[0-9]*">
+            </div>
+            <button id="btn-submit-pin" class="primary-btn full-width">Connect to Laptop</button>
+            <div id="pin-error" class="error-text hidden">Invalid PIN! Please check laptop screen.</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

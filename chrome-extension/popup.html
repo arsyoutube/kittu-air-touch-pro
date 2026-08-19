@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirTouch Remote</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="qrcode.min.js"></script>
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="brand">
+                <div class="logo-icon">⚡</div>
+                <div class="brand-text">
+                    <h2>AirTouch Remote</h2>
+                    <span id="status-indicator" class="status-pill offline">Checking...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Body -->
+        <div class="content">
+            <!-- Offline State Warning -->
+            <div id="offline-banner" class="offline-banner hidden">
+                <div class="offline-icon">⚠️</div>
+                <div class="offline-msg">
+                    <strong>Server Not Running</strong>
+                    <p>Run <code>start.bat</code> to start the mobile remote server.</p>
+                </div>
+            </div>
+
+            <!-- Active State Card -->
+            <div id="active-card" class="active-card">
+                <div class="qr-container">
+                    <div id="qrcode" class="qr-box"></div>
+                    <span class="qr-hint">Scan with Mobile Camera</span>
+                </div>
+
+                <div class="info-group">
+                    <label>Mobile Web Link</label>
+                    <div class="link-input-row">
+                        <input type="text" id="link-input" readonly value="Loading link...">
+                        <button id="copy-btn" class="action-btn" title="Copy Link">📋</button>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-box">
+                        <span class="info-label">Session PIN</span>
+                        <strong id="pin-display" class="info-val">----</strong>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Active Mobile</span>
+                        <strong id="clients-display" class="info-val highlight">0 Connected</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <button id="open-link-btn" class="primary-btn">🔗 Open Controller in Browser</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

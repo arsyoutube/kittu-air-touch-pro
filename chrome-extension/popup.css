@@ -1,0 +1,242 @@
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #131d2e;
+    --bg-tertiary: #1e293b;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    width: 320px;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.popup-container {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 12px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    font-size: 20px;
+}
+
+.brand-text h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.status-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.status-pill.online {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--accent-green);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-pill.offline {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--accent-red);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Offline Banner */
+.offline-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.offline-banner.hidden {
+    display: none;
+}
+
+.offline-icon {
+    font-size: 20px;
+}
+
+.offline-msg strong {
+    display: block;
+    font-size: 13px;
+    color: #fca5a5;
+    margin-bottom: 2px;
+}
+
+.offline-msg p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.offline-msg code {
+    background: #1e293b;
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: #38bdf8;
+}
+
+/* Active Card */
+.active-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.qr-box {
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-hint {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.info-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.link-input-row {
+    display: flex;
+    gap: 6px;
+}
+
+.link-input-row input {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--accent);
+    font-size: 12px;
+    outline: none;
+}
+
+.action-btn {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 36px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn:hover {
+    background: var(--accent);
+    color: #0b0f19;
+}
+
+.info-row {
+    display: flex;
+    gap: 8px;
+}
+
+.info-box {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.info-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.info-val {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.info-val.highlight {
+    color: var(--accent-green);
+}
+
+/* Footer */
+.footer {
+    margin-top: 4px;
+}
+
+.primary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #0b0f19;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(56, 189, 248, 0.25);
+}
+
+.primary-btn:hover {
+    filter: brightness(1.1);
+}

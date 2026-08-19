@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Large Binaries (>50MB) & Temporary Archives
+cloudflared.exe
+*.zip
+*.log
+*.tmp
+in.txt
+diag.js
+test_*.cs
+test_*.exe
+test_live_tunnel.js
